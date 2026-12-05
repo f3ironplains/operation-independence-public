@@ -1,6 +1,7 @@
 // Shared by the buildless browser and offline candidate validator. No private inputs.
 export const HISTORY_SHA256 = "b6f66a02d9b3c673cba480d1918442779f931ccb70b2c0ff7deb5ea49e498713";
-export const HISTORY_URL = "https://f3ironplains.github.io/operation-independence-public/operation-independence-2026.json";
+// The public archive is a sibling of this module on either Pages hostname.
+export const HISTORY_URL = "./operation-independence-2026.json";
 const hashPattern = /^[a-f0-9]{64}$/;
 const fail = message => { throw new Error(message); };
 function keys(value, allowed) {
@@ -88,7 +89,7 @@ export async function verifyResultsBytes(bytes, season) {
 }
 export async function loadSeasonResults(season, fetcher = fetch) {
   if (!season.results) return null;
-  // Always read canonical public history, never the private intermediate JSON.
+  // Read the immutable archive in this public repository, avoiding a Pages hostname redirect.
   const url = season.year === 2026 ? HISTORY_URL : `./${season.results.path}`;
   const response = await fetcher(url, { cache: "no-store", redirect: "error" });
   if (!response.ok) fail("Results unavailable. Please try again later.");
